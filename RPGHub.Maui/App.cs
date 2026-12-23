@@ -14,6 +14,6 @@ public sealed class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(_services.GetRequiredService<MainPage>());
+        return new Window(new NavigationPage(_services.GetRequiredService<MainPage>()));
     }
 }

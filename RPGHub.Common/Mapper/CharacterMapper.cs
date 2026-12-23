@@ -27,7 +27,7 @@ namespace RPGHub.Common
             config.CreateMap<Character, GetCharacterModel>()
                 .ForMember(dest => dest.Class, opt => opt.MapFrom(src => src.Class!= null ? src.Class.ToString(): null))
                 .ForMember(dest => dest.Race, opt => opt.MapFrom(src => src.Race != null ? src.Race.ToString() : null))
-                .ForMember(dest => dest.OwnerId, opt => opt.MapFrom(src => src.SystemUser.Id)); 
+                .ForMember(dest => dest.OwnerId, opt => opt.MapFrom(src => src.UserId));
 
             return config;
         }

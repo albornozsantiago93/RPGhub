@@ -4,56 +4,23 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:RPGHub.Maui.ViewModels"
-    xmlns:models="clr-namespace:RPGHub.Client.Application.Models;assembly=RPGHub.Client.Application"
     x:DataType="vm:MainPageViewModel"
     Title="RPGHub"
     BackgroundColor="{StaticResource PageBackground}">
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="24"
-            Spacing="14"
-            WidthRequest="{OnIdiom Desktop=480, Default=-1}"
-            HorizontalOptions="Center">
-
+        <VerticalStackLayout Padding="24" Spacing="14"
+                             WidthRequest="{OnIdiom Desktop=480, Default=-1}"
+                             HorizontalOptions="Center">
             <Label Text="RPGHub" Style="{StaticResource PageTitle}" />
             <Label Text="Tu espacio de personajes y partidas" Style="{StaticResource Subtitle}" />
-
-            <VerticalStackLayout Spacing="12" IsVisible="{Binding ShowLogin}">
-                <Entry Placeholder="URL de la API" Text="{Binding Address}" />
-                <Entry Placeholder="Correo" Keyboard="Email" Text="{Binding Username}" />
-                <Entry Placeholder="Contraseña" IsPassword="True" Text="{Binding Password}" />
-                <Button Text="Iniciar sesión" Command="{Binding LoginCommand}" />
-                <Button Text="Ver demostración local" Style="{StaticResource SecondaryButton}"
-                        Command="{Binding DemoCommand}" />
-            </VerticalStackLayout>
-
+            <Entry Placeholder="URL de la API" Text="{Binding Address}" />
+            <Entry Placeholder="Correo" Keyboard="Email" Text="{Binding Username}" />
+            <Entry Placeholder="Contraseña" IsPassword="True" Text="{Binding Password}" />
+            <Button Text="Iniciar sesión" Command="{Binding LoginCommand}" />
+            <Button Text="Ver demostración local" Style="{StaticResource SecondaryButton}"
+                    Command="{Binding DemoCommand}" />
             <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" />
-            <Label Text="{Binding Status}" Style="{StaticResource Subtitle}" />
-
-            <VerticalStackLayout Spacing="8" IsVisible="{Binding IsAuthenticated}">
-                <Button Text="Cargar personajes" Command="{Binding RefreshCommand}" />
-                <Button Text="Cerrar sesión" Style="{StaticResource SecondaryButton}"
-                        Command="{Binding LogoutCommand}" />
-            </VerticalStackLayout>
-
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Characters}" Spacing="8">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="models:CharacterSummary">
-                        <Border Style="{StaticResource CharacterCard}">
-                            <VerticalStackLayout Spacing="4">
-                                <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
-                                <Label Text="{Binding Race, StringFormat='Raza · {0}'}"
-                                       Style="{StaticResource Subtitle}" />
-                                <Label Text="{Binding Class, StringFormat='Clase · {0}'}"
-                                       Style="{StaticResource Subtitle}" />
-                                <Label Text="{Binding Level, StringFormat='Nivel {0}'}"
-                                       Style="{StaticResource Subtitle}" />
-                            </VerticalStackLayout>
-                        </Border>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

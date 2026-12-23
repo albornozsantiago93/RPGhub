@@ -8,5 +8,6 @@ namespace RPGHub.Common.Logic
         public bool AddCharacterToUser(Character character, Guid userId, out string error);
         public Task<Character> GetCharacterById(Guid characterId);
         public Task<List<Character>> GetCharacters();
+        public Task<List<Character>> GetCharactersByUserId(Guid userId);
     }
 }

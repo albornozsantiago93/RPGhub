@@ -5,4 +5,7 @@ public sealed record CharacterSummary(
     string Name,
     string Class,
     string Race,
-    int Level);
+    int Level,
+    string? Description = null,
+    string? Stats = null,
+    string? Inventory = null);

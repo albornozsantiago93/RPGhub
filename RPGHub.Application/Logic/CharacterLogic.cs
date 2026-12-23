@@ -127,6 +127,15 @@ namespace RPGHub.Application.Logic
             return await _context.Character.OrderByDescending(x=> x.Id).ToListAsync();
         }
 
+        public async Task<List<Character>> GetCharactersByUserId(Guid userId)
+        {
+            return await _context.Character
+                .AsNoTracking()
+                .Where(character => character.UserId == userId)
+                .OrderBy(character => character.Name)
+                .ToListAsync();
+        }
+
 
     }
 }

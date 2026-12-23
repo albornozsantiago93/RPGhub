@@ -42,9 +42,26 @@ namespace RPGHub.Api.Controllers
         {
             Character character = await Logic.CharacterLogic.GetCharacterById(characterId);
 
+            if (character == null)
+                return NotFound();
+
+            if (character.UserId != GetCurrentUserId())
+                return Forbid();
+
             GetCharacterModel model = _mapper.MapTo<GetCharacterModel>(character, CurrentLanguage);
 
             return Ok(model);
+        }
+
+        [HttpGet("mine")]
+        public async Task<ActionResult<List<GetCharacterModel>>> GetMyCharacters()
+        {
+            var userId = GetCurrentUserId();
+            if (userId == null)
+                return Unauthorized();
+
+            var characters = await Logic.CharacterLogic.GetCharactersByUserId(userId.Value);
+            return Ok(_mapper.MapTo<List<GetCharacterModel>>(characters, CurrentLanguage));
         }
 
         [HttpGet()]

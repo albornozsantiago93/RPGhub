@@ -20,6 +20,20 @@ namespace RPGHub.Api.Controllers
             _mapper = new GameSessionMapper(logicProxy);
         }
 
+        [HttpGet]
+        public async Task<ActionResult<List<GetGameSessionModel>>> GetGameSessions()
+        {
+            var sessions = await Logic.GameSessionLogic.GetGameSessions();
+            return Ok(sessions.Select(session => new GetGameSessionModel
+            {
+                Id = session.Id,
+                Title = session.Title,
+                Description = session.Description,
+                ScheduledDate = session.ScheduledDate,
+                Status = session.Status.ToString()
+            }).ToList());
+        }
+
         [HttpPost()]
         public async Task<ActionResult> CreateGameSession(CreateGameSessionModel model)
         {

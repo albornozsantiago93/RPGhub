@@ -21,6 +21,15 @@ namespace RPGHub.Application.Logic
             return await _context.GameSession.FirstOrDefaultAsync(x => x.Id == id);
         }
 
+        public async Task<List<GameSession>> GetGameSessions()
+        {
+            return await _context.GameSession
+                .AsNoTracking()
+                .OrderBy(session => session.ScheduledDate)
+                .ThenBy(session => session.Title)
+                .ToListAsync();
+        }
+
         public async Task CreateGameSession(GameSession gameSession, Guid userId)
         {
             if (gameSession.Id == Guid.Empty)

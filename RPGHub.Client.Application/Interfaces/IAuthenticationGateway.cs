@@ -1,10 +1,7 @@
-using RPGHub.Client.Application.Models;
-
 namespace RPGHub.Client.Application.Interfaces;
 
-public interface IGameApiClient
+public interface IAuthenticationGateway
 {
     Task LoginAsync(string address, string username, string password);
-    Task<IReadOnlyList<CharacterSummary>> GetCharactersAsync();
     void Logout();
 }

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="RPGHub.Maui.LobbyPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:RPGHub.Maui.ViewModels"
+    xmlns:models="clr-namespace:RPGHub.Client.Application.Models;assembly=RPGHub.Client.Application"
+    x:DataType="vm:LobbyViewModel"
+    Title="Lobby"
+    NavigationPage.HasBackButton="False"
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14"
+                             WidthRequest="{OnIdiom Desktop=600, Default=-1}"
+                             HorizontalOptions="Center">
+            <Label Text="Lobby" Style="{StaticResource PageTitle}" />
+            <Label Text="Tu personaje" Style="{StaticResource CardTitle}" />
+
+            <VerticalStackLayout Spacing="8" IsVisible="{Binding HasMultipleCharacters}">
+                <Picker Title="Selecciona un personaje" ItemsSource="{Binding Characters}"
+                        ItemDisplayBinding="{Binding Name, x:DataType=models:CharacterSummary}"
+                        SelectedItem="{Binding SelectedCharacter}" />
+                <Button Text="Ver personaje" Command="{Binding ViewCharacterCommand}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource CharacterCard}">
+                <Editor Text="{Binding CharacterInformation}" IsReadOnly="True"
+                        HeightRequest="220" TextColor="{StaticResource TextPrimary}" />
+            </Border>
+
+            <Label Text="Partidas" Style="{StaticResource CardTitle}" />
+            <Label Text="No hay partidas disponibles." Style="{StaticResource Subtitle}"
+                   IsVisible="{Binding HasNoSessions}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Sessions}" Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:GameSessionSummary">
+                        <Border Style="{StaticResource CharacterCard}">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Title}" Style="{StaticResource CardTitle}" />
+                                <Label Text="{Binding Description}" Style="{StaticResource Subtitle}" />
+                                <Label Text="{Binding Status, StringFormat='Estado · {0}'}"
+                                       Style="{StaticResource Subtitle}" />
+                                <Label Text="{Binding ScheduledDate, StringFormat='Fecha · {0:dd/MM/yyyy HH:mm}'}"
+                                       Style="{StaticResource Subtitle}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" />
+            <Label Text="{Binding Status}" Style="{StaticResource Subtitle}" />
+            <Button Text="Actualizar" Command="{Binding RefreshCommand}" />
+            <Button Text="Cerrar sesión" Style="{StaticResource SecondaryButton}"
+                    Command="{Binding LogoutCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -6,7 +6,7 @@ using RPGHub.Client.Application.Models;
 
 namespace RPGHub.Client.Infrastructure.Http;
 
-public sealed class GameApiClient : IGameApiClient
+public sealed class GameApiClient : IAuthenticationGateway, ICharacterGateway, IGameSessionGateway
 {
     private readonly HttpClient _httpClient;
     private Uri? _endpoint;
@@ -39,18 +39,34 @@ public sealed class GameApiClient : IGameApiClient
         _token = result.Token;
     }
 
-    public async Task<IReadOnlyList<CharacterSummary>> GetCharactersAsync()
+    public async Task<IReadOnlyList<CharacterSummary>> GetMyCharactersAsync()
+    {
+        return await GetAsync<List<CharacterSummary>>("Character/mine") ?? [];
+    }
+
+    public async Task<CharacterSummary> GetCharacterByIdAsync(Guid id)
+    {
+        return await GetAsync<CharacterSummary>($"Character/{id}")
+            ?? throw new InvalidOperationException("No se encontró el personaje.");
+    }
+
+    public async Task<IReadOnlyList<GameSessionSummary>> GetGameSessionsAsync()
+    {
+        return await GetAsync<List<GameSessionSummary>>("GameSession") ?? [];
+    }
+
+    private async Task<T?> GetAsync<T>(string path)
     {
         if (_endpoint is null || _token is null)
             throw new InvalidOperationException("Inicia sesión primero.");
 
-        using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(_endpoint, "Character"));
+        using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(_endpoint, path));
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _token);
         request.Headers.Add("LANG", "ES");
 
         using var response = await _httpClient.SendAsync(request);
         response.EnsureSuccessStatusCode();
-        return await response.Content.ReadFromJsonAsync<List<CharacterSummary>>() ?? [];
+        return await response.Content.ReadFromJsonAsync<T>();
     }
 
     public void Logout()
