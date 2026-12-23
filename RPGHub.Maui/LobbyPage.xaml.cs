@@ -13,7 +13,13 @@ public partial class LobbyPage : ContentPage
         BindingContext = viewModel;
     }
 
-    public Task InitializeAsync(bool isDemo) => _viewModel.InitializeAsync(isDemo);
+    public async Task InitializeAsync()
+    {
+        await _viewModel.InitializeAsync();
+    }
 
-    protected override bool OnBackButtonPressed() => true;
+    protected override bool OnBackButtonPressed()
+    {
+        return true;
+    }
 }

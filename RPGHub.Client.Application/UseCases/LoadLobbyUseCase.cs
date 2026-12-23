@@ -23,5 +23,9 @@ public sealed class LoadLobbyUseCase
         return new LobbyData(await characters, await sessions);
     }
 
-    public Task<CharacterSummary> GetCharacterAsync(Guid id) => _characters.GetCharacterByIdAsync(id);
+    public async Task<CharacterSummary> GetCharacterAsync(Guid id)
+    {
+        CharacterSummary character = await _characters.GetCharacterByIdAsync(id);
+        return character;
+    }
 }

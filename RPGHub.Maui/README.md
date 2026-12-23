@@ -26,6 +26,8 @@ dotnet build RPGHub.Maui/RPGHub.Maui.csproj -f net9.0-windows10.0.19041.0 -r win
 dotnet run --project RPGHub.Maui/RPGHub.Maui.csproj -f net9.0-windows10.0.19041.0 -r win-x64 --no-build
 ```
 
-Selecciona `RPGHub.Maui` como proyecto de inicio en Visual Studio. La aplicación ofrece una demostración local y permite iniciar sesión contra la API. Para usar la API local, inicia el perfil HTTP de `RPGHub.Api` en el puerto 5110.
+Selecciona `RPGHub.Maui` como proyecto de inicio en Visual Studio. Para usar la API local, inicia el perfil HTTP de `RPGHub.Api` en el puerto 5110.
+
+Las direcciones se configuran en `Configuration/api-endpoints.Development.json` para Debug y `Configuration/api-endpoints.json` para las demás configuraciones. Para dispositivos físicos y entornos desplegados, configura una dirección HTTPS accesible.
 
 En Windows se habilita Android con `-p:IncludeAndroid=true` cuando estén instaladas sus cargas de trabajo. iOS y Mac Catalyst requieren macOS y Xcode compatible.

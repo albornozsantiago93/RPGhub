@@ -1,0 +1,4 @@
+{
+  "BaseUrl": "http://localhost:5110",
+  "AndroidEmulatorUrl": "http://10.0.2.2:5110"
+}

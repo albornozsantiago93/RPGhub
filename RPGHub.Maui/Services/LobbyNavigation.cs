@@ -9,12 +9,12 @@ public sealed class LobbyNavigation : ILobbyNavigation
         _services = services;
     }
 
-    public async Task OpenLobbyAsync(bool isDemo = false)
+    public async Task OpenLobbyAsync()
     {
         var navigation = Application.Current!.Windows[0].Page!.Navigation;
         var page = _services.GetRequiredService<LobbyPage>();
         await navigation.PushAsync(page);
-        await page.InitializeAsync(isDemo);
+        await page.InitializeAsync();
     }
 
     public Task ReturnToLoginAsync()

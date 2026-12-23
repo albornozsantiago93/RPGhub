@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using StackExchange.Redis;
 using System.Text;
+using System.Security.Cryptography;
 
 
 namespace RPGHub.Api
@@ -20,14 +21,38 @@ namespace RPGHub.Api
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            string? tokenKey = builder.Configuration["Tokens:Key"];
+            if (string.IsNullOrWhiteSpace(tokenKey) || Encoding.ASCII.GetByteCount(tokenKey) < 32)
+            {
+                if (!builder.Environment.IsDevelopment())
+                {
+                    throw new InvalidOperationException("Tokens:Key debe contener al menos 32 bytes para HS256.");
+                }
+
+                // La clave temporal cambia al reiniciar la API de desarrollo.
+                builder.Configuration["Tokens:Key"] = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
+            }
+
             ApiConfiguration.SetConfig(builder.Configuration);
             string connStr = ApiConfiguration.GetConnectionStringConfiguration("Conn");
 
-            builder.Services.AddDbContext<SqlContext>(options => options.EnableSensitiveDataLogging().UseSqlServer(connStr).UseLazyLoadingProxies());
+            builder.Services.AddDbContext<SqlContext>(options => options.UseSqlServer(connStr).UseLazyLoadingProxies());
 
-            var redisConnection = builder.Configuration.GetConnectionString("RedisConnection");
-            var multiplexer = ConnectionMultiplexer.Connect(redisConnection);
-            CacheManager.Init(multiplexer);
+            bool cacheEnabled = builder.Configuration.GetValue<bool?>("Cache:Enabled")
+                ?? !builder.Environment.IsDevelopment();
+            string? redisConnection = builder.Configuration.GetConnectionString("RedisConnection");
+            if (cacheEnabled && string.IsNullOrWhiteSpace(redisConnection))
+            {
+                throw new InvalidOperationException("Falta ConnectionStrings:RedisConnection.");
+            }
+
+            using ConnectionMultiplexer? multiplexer = cacheEnabled
+                ? ConnectionMultiplexer.Connect(redisConnection!)
+                : null;
+            if (multiplexer != null)
+            {
+                CacheManager.Init(multiplexer);
+            }
 
             // Add Security
             var key = Encoding.ASCII.GetBytes(ApiConfiguration.GetConfig("Tokens:Key"));
@@ -104,6 +129,7 @@ namespace RPGHub.Api
             
             app.UseCors(x => x.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
 

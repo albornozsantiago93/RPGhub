@@ -66,11 +66,22 @@ namespace RPGHub.Common
             }
         }
 
-        [FromHeader(Name = "LANG")]
-        public string CurrentLanguage { get; set; } = "ES";
+        protected string CurrentLanguage
+        {
+            get
+            {
+                string language = Request.Headers["LANG"].ToString();
+                return string.IsNullOrWhiteSpace(language) ? "ES" : language;
+            }
+        }
 
-        [FromHeader(Name = "CLIENT_DATETIME")]
-        public string ClientDateStr { get; set; }
+        protected string ClientDateStr
+        {
+            get
+            {
+                return Request.Headers["CLIENT_DATETIME"].ToString();
+            }
+        }
 
         public DateTime? ClientDate
         {

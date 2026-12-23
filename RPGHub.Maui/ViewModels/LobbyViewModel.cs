@@ -19,7 +19,6 @@ public sealed class LobbyViewModel : INotifyPropertyChanged
     private bool _isBusy;
     private bool _hasMultipleCharacters;
     private bool _hasSessions;
-    private bool _isDemo;
 
     public LobbyViewModel(LoadLobbyUseCase lobby, LoginUseCase login, ILobbyNavigation navigation)
     {
@@ -41,7 +40,10 @@ public sealed class LobbyViewModel : INotifyPropertyChanged
 
     public CharacterSummary? SelectedCharacter
     {
-        get => _selectedCharacter;
+        get
+        {
+            return _selectedCharacter;
+        }
         set
         {
             SetProperty(ref _selectedCharacter, value);
@@ -51,25 +53,46 @@ public sealed class LobbyViewModel : INotifyPropertyChanged
 
     public string CharacterInformation
     {
-        get => _characterInformation;
-        private set => SetProperty(ref _characterInformation, value);
+        get
+        {
+            return _characterInformation;
+        }
+        private set
+        {
+            SetProperty(ref _characterInformation, value);
+        }
     }
 
     public string Status
     {
-        get => _status;
-        private set => SetProperty(ref _status, value);
+        get
+        {
+            return _status;
+        }
+        private set
+        {
+            SetProperty(ref _status, value);
+        }
     }
 
     public bool HasMultipleCharacters
     {
-        get => _hasMultipleCharacters;
-        private set => SetProperty(ref _hasMultipleCharacters, value);
+        get
+        {
+            return _hasMultipleCharacters;
+        }
+        private set
+        {
+            SetProperty(ref _hasMultipleCharacters, value);
+        }
     }
 
     public bool HasSessions
     {
-        get => _hasSessions;
+        get
+        {
+            return _hasSessions;
+        }
         private set
         {
             SetProperty(ref _hasSessions, value);
@@ -77,11 +100,20 @@ public sealed class LobbyViewModel : INotifyPropertyChanged
         }
     }
 
-    public bool HasNoSessions => !HasSessions;
+    public bool HasNoSessions
+    {
+        get
+        {
+            return !HasSessions;
+        }
+    }
 
     public bool IsBusy
     {
-        get => _isBusy;
+        get
+        {
+            return _isBusy;
+        }
         private set
         {
             SetProperty(ref _isBusy, value);
@@ -91,46 +123,50 @@ public sealed class LobbyViewModel : INotifyPropertyChanged
         }
     }
 
-    public Task InitializeAsync(bool isDemo)
+    public async Task InitializeAsync()
     {
-        _isDemo = isDemo;
-        return LoadAsync();
+        await LoadAsync();
     }
 
-    private Task LoadAsync() => RunAsync(async () =>
+    private async Task LoadAsync()
     {
-        LobbyData data = _isDemo ? CreateDemoData() : await _lobby.ExecuteAsync();
-        Characters.Clear();
-        Sessions.Clear();
+        await RunAsync(async () =>
+        {
+            LobbyData data = await _lobby.ExecuteAsync();
+            Characters.Clear();
+            Sessions.Clear();
 
-        foreach (var character in data.Characters)
-            Characters.Add(character);
-        foreach (var session in data.Sessions)
-            Sessions.Add(session);
+            foreach (var character in data.Characters)
+                Characters.Add(character);
 
-        HasMultipleCharacters = Characters.Count > 1;
-        HasSessions = Sessions.Count > 0;
-        SelectedCharacter = Characters.Count == 1 ? Characters[0] : null;
-        CharacterInformation = Characters.Count == 0
-            ? "No tienes personajes disponibles."
-            : "Selecciona un personaje para ver su información.";
-        Status = _isDemo ? "Demostración local · datos de ejemplo" : string.Empty;
+            foreach (var session in data.Sessions)
+                Sessions.Add(session);
 
-        if (SelectedCharacter != null)
-            await LoadCharacterCoreAsync(SelectedCharacter.Id);
-    });
+            HasMultipleCharacters = Characters.Count > 1;
+            HasSessions = Sessions.Count > 0;
+            SelectedCharacter = Characters.Count == 1 ? Characters[0] : null;
+            CharacterInformation = Characters.Count == 0
+                ? "No tienes personajes disponibles."
+                : "Selecciona un personaje para ver su información.";
+            Status = string.Empty;
 
-    private Task ViewCharacterAsync() => RunAsync(async () =>
+            if (SelectedCharacter != null)
+                await LoadCharacterCoreAsync(SelectedCharacter.Id);
+        });
+    }
+
+    private async Task ViewCharacterAsync()
     {
-        if (SelectedCharacter != null)
-            await LoadCharacterCoreAsync(SelectedCharacter.Id);
-    });
+        await RunAsync(async () =>
+        {
+            if (SelectedCharacter != null)
+                await LoadCharacterCoreAsync(SelectedCharacter.Id);
+        });
+    }
 
     private async Task LoadCharacterCoreAsync(Guid id)
     {
-        var character = _isDemo
-            ? Characters.First(character => character.Id == id)
-            : await _lobby.GetCharacterAsync(id);
+        CharacterSummary character = await _lobby.GetCharacterAsync(id);
 
         CharacterInformation = string.Join(Environment.NewLine, new[]
         {
@@ -181,15 +217,6 @@ public sealed class LobbyViewModel : INotifyPropertyChanged
         {
             return value;
         }
-    }
-
-    private static LobbyData CreateDemoData()
-    {
-        return new LobbyData(
-            [new CharacterSummary(Guid.NewGuid(), "Aria", "Ranger", "Elf", 4,
-                "Exploradora de los bosques.", "{\"Destreza\": 16}", "Arco y provisiones")],
-            [new GameSessionSummary(Guid.NewGuid(), "Las ruinas del norte",
-                "Una expedición a un templo olvidado.", null, "Pending")]);
     }
 
     private void SetProperty<T>(ref T field, T value, [CallerMemberName] string? name = null)

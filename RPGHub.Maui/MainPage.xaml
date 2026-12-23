@@ -13,13 +13,10 @@
                              WidthRequest="{OnIdiom Desktop=480, Default=-1}"
                              HorizontalOptions="Center">
             <Label Text="RPGHub" Style="{StaticResource PageTitle}" />
-            <Label Text="Tu espacio de personajes y partidas" Style="{StaticResource Subtitle}" />
-            <Entry Placeholder="URL de la API" Text="{Binding Address}" />
+            <Label Text="Ingresa credenciales para iniciar sesion" Style="{StaticResource Subtitle}" />
             <Entry Placeholder="Correo" Keyboard="Email" Text="{Binding Username}" />
             <Entry Placeholder="Contraseña" IsPassword="True" Text="{Binding Password}" />
             <Button Text="Iniciar sesión" Command="{Binding LoginCommand}" />
-            <Button Text="Ver demostración local" Style="{StaticResource SecondaryButton}"
-                    Command="{Binding DemoCommand}" />
             <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" />
         </VerticalStackLayout>
     </ScrollView>

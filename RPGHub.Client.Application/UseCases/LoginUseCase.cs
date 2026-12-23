@@ -22,5 +22,8 @@ public sealed class LoginUseCase
         return _authentication.LoginAsync(address, username.Trim(), password);
     }
 
-    public void Logout() => _authentication.Logout();
+    public void Logout()
+    {
+        _authentication.Logout();
+    }
 }

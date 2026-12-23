@@ -27,6 +27,10 @@
     <RuntimeIdentifier Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' And '$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Configuration/api-endpoints.Development.json"
+                      LogicalName="RPGHub.Maui.ApiEndpoints.json" Condition="'$(Configuration)' == 'Debug'" />
+    <EmbeddedResource Include="Configuration/api-endpoints.json"
+                      LogicalName="RPGHub.Maui.ApiEndpoints.json" Condition="'$(Configuration)' != 'Debug'" />
     <ProjectReference Include="..\RPGHub.Client.Application\RPGHub.Client.Application.csproj" />
     <ProjectReference Include="..\RPGHub.Client.Infrastructure\RPGHub.Client.Infrastructure.csproj" />
     <MauiIcon Include="Resources/AppIcon/appicon.svg" Color="#172438" />

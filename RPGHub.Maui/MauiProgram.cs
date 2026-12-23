@@ -1,6 +1,7 @@
 using RPGHub.Client.Application.Interfaces;
 using RPGHub.Client.Application.UseCases;
 using RPGHub.Client.Infrastructure.Http;
+using RPGHub.Maui.Configuration;
 using RPGHub.Maui.Services;
 using RPGHub.Maui.ViewModels;
 
@@ -12,6 +13,7 @@ public static class MauiProgram
     {
         var builder = MauiApp.CreateBuilder();
         builder.UseMauiApp<App>();
+        builder.Services.AddSingleton(ApiEndpointSettings.Load());
         builder.Services.AddSingleton(new HttpClient { Timeout = TimeSpan.FromSeconds(30) });
         builder.Services.AddSingleton<GameApiClient>();
         builder.Services.AddSingleton<IAuthenticationGateway>(services => services.GetRequiredService<GameApiClient>());

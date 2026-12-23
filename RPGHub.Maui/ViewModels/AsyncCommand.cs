@@ -15,7 +15,10 @@ public sealed class AsyncCommand : ICommand
 
     public event EventHandler? CanExecuteChanged;
 
-    public bool CanExecute(object? parameter) => _canExecute();
+    public bool CanExecute(object? parameter)
+    {
+        return _canExecute();
+    }
 
     public async void Execute(object? parameter)
     {
@@ -23,5 +26,8 @@ public sealed class AsyncCommand : ICommand
             await _execute();
     }
 
-    public void RaiseCanExecuteChanged() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
+    public void RaiseCanExecuteChanged()
+    {
+        CanExecuteChanged?.Invoke(this, EventArgs.Empty);
+    }
 }

@@ -366,3 +366,6 @@ FodyWeavers.xsd
 
 # Machine-specific MAUI build settings
 RPGHub.Maui/Local.Build.props
+
+# Local database scripts
+/database/

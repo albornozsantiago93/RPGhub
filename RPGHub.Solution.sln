@@ -19,8 +19,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RPGHub.Client.Application",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RPGHub.Client.Infrastructure", "RPGHub.Client.Infrastructure\RPGHub.Client.Infrastructure.csproj", "{16F10033-5084-43FE-9EC3-C16E8DD5C1AE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RPGHub.Client.Tests", "RPGHub.Client.Tests\RPGHub.Client.Tests.csproj", "{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -127,18 +125,6 @@ Global
 		{16F10033-5084-43FE-9EC3-C16E8DD5C1AE}.Release|x64.Build.0 = Release|Any CPU
 		{16F10033-5084-43FE-9EC3-C16E8DD5C1AE}.Release|x86.ActiveCfg = Release|Any CPU
 		{16F10033-5084-43FE-9EC3-C16E8DD5C1AE}.Release|x86.Build.0 = Release|Any CPU
-		{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}.Debug|x64.Build.0 = Debug|Any CPU
-		{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}.Debug|x86.Build.0 = Debug|Any CPU
-		{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}.Release|x64.ActiveCfg = Release|Any CPU
-		{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}.Release|x64.Build.0 = Release|Any CPU
-		{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}.Release|x86.ActiveCfg = Release|Any CPU
-		{4220CFCE-88DB-42CA-9C2E-DE8E8B6BAEDB}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

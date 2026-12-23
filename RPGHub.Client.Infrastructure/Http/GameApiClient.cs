@@ -86,7 +86,10 @@ public sealed class GameApiClient : IAuthenticationGateway, ICharacterGateway, I
         return uri;
     }
 
-    private static bool IsLocal(Uri uri) => uri.IsLoopback || uri.Host == "10.0.2.2";
+    private static bool IsLocal(Uri uri)
+    {
+        return uri.IsLoopback || uri.Host == "10.0.2.2";
+    }
 
     private sealed record LoginRequest(string Username, string Password);
     private sealed record LoginResponse(string Token);

@@ -10,14 +10,16 @@ namespace RPGHub.Infrastructure
 {
     public class CacheManager
     {
-        private static IConnectionMultiplexer _connectionMultiplexer;
-        private static JsonSerializerSettings _serializerSettings;
+        private static IConnectionMultiplexer? _connectionMultiplexer;
+        private static readonly JsonSerializerSettings _serializerSettings = new JsonSerializerSettings
+        {
+            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+        };
 
 
         public static void Init(IConnectionMultiplexer multiplexer)
         {
             _connectionMultiplexer = multiplexer;
-            _serializerSettings = new JsonSerializerSettings() { ReferenceLoopHandling = ReferenceLoopHandling.Ignore };
         }
 
         public static JsonSerializerSettings SerializerSettings
@@ -28,16 +30,14 @@ namespace RPGHub.Infrastructure
             }
         }
 
-        private static IDatabase Redis
+        public static string? StringGet(CacheKeys key, params object[] keyNameParameters)
         {
-            get { return _connectionMultiplexer.GetDatabase(); }
-        }
+            if (_connectionMultiplexer == null)
+                return null;
 
-        public static string StringGet(CacheKeys key, params object[] keyNameParameters)
-        {
             string keyName = GetCacheKeyName(key, keyNameParameters);
 
-            RedisValue val = Redis.StringGet(keyName);
+            RedisValue val = _connectionMultiplexer.GetDatabase().StringGet(keyName);
             if (val.HasValue)
             {
                 return val.ToString();
