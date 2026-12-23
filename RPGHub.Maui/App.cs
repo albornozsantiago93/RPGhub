@@ -1,10 +1,19 @@
+using RPGHub.Maui.Resources.Styles;
+
 namespace RPGHub.Maui;
 
 public sealed class App : Application
 {
-    private readonly MainPage page;
+    private readonly IServiceProvider _services;
 
-    public App(MainPage page) => this.page = page;
+    public App(IServiceProvider services)
+    {
+        _services = services;
+        Resources = new Styles();
+    }
 
-    protected override Window CreateWindow(IActivationState? activationState) => new(page);
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        return new Window(_services.GetRequiredService<MainPage>());
+    }
 }

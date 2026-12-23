@@ -363,3 +363,6 @@ MigrationBackup/
 FodyWeavers.xsd
 # Nested local repository (legacy copy)
 /RPGHub/
+
+# Machine-specific MAUI build settings
+RPGHub.Maui/Local.Build.props

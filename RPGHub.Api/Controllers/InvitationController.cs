@@ -27,7 +27,7 @@ namespace RPGHub.Api.Controllers
             Guid? user = GetCurrentUserId();
             if (user == null) return BadRequest("Usuario no autorizado");
 
-            var invitation = await Logic.InvitationLogic.InviteUserAsync(user, model.GameSessionId, model.InviteUserId);
+            var invitation = await Logic.InvitationLogic.InviteUserAsync(user.Value, model.GameSessionId, model.InviteUserId);
 
             return Ok();
         }
